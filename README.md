@@ -16,7 +16,7 @@ The deterministic diff is the source of truth. AI output is advisory and does no
 - Java 21
 - Maven 3.6.3 or later
 - Docker Compose
-- OpenAI API key (for embeddings and impact explanations)
+- Cloudflare Workers AI account for the free cloud profile, or an OpenAI API key with API credits
 
 ## Run locally
 
@@ -26,7 +26,21 @@ Start pgvector:
 docker compose up -d
 ```
 
-Set the model key and start the API:
+### Cloudflare Workers AI (free cloud profile)
+
+Create a Cloudflare API token with Workers AI access and find your account ID. Put both in the ignored local `.env` file (do not edit `.env.example` with secrets), then start the API:
+
+```bash
+docker compose up -d
+set -a; source .env; set +a
+SPRING_PROFILES_ACTIVE=cloudflare mvn spring-boot:run
+```
+
+This profile uses Gemma 4 for impact explanations and BGE for embeddings through Cloudflare's OpenAI-compatible API. It stores embeddings in the separate `vector_store_cloudflare` table (768 dimensions). The Workers Free plan currently includes 10,000 Neurons per day; requests stop after the free daily allowance on the Free plan.
+
+### OpenAI
+
+The default profile uses OpenAI and requires an API key with available API credits:
 
 ```bash
 export OPENAI_API_KEY='your-key'
@@ -57,7 +71,7 @@ See `.env.example` for configuration names. Compose uses demo-only local databas
 
 ## Data handling
 
-The submitted OpenAPI specs, detected changes, and optional client context are sent to the configured OpenAI chat and embedding models. Retrieved chunks are stored in the configured PostgreSQL/pgvector database. Do not submit confidential contracts unless that transfer is approved for your environment.
+The submitted OpenAPI specs, detected changes, and optional client context are sent to the cloud model configured by the active profile (OpenAI by default, or Cloudflare Workers AI with the cloudflare profile). Retrieved chunks are stored in the configured PostgreSQL/pgvector database. Do not submit confidential contracts unless that transfer is approved for your environment.
 
 ## Scope
 
