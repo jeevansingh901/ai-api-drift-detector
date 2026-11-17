@@ -1,4 +1,4 @@
-package com.jeevan.driftdetector.model;
+package io.github.jeevansingh901.driftdetector.model;
 
 import java.util.List;
 

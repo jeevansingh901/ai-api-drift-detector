@@ -1,8 +1,8 @@
-package com.jeevan.driftdetector.api;
+package io.github.jeevansingh901.driftdetector.api;
 
-import com.jeevan.driftdetector.analysis.DriftAnalysisService;
-import com.jeevan.driftdetector.model.AnalysisRequest;
-import com.jeevan.driftdetector.model.AnalysisResponse;
+import io.github.jeevansingh901.driftdetector.analysis.DriftAnalysisService;
+import io.github.jeevansingh901.driftdetector.model.AnalysisRequest;
+import io.github.jeevansingh901.driftdetector.model.AnalysisResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

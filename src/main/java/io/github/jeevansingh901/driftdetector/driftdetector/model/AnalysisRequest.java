@@ -1,4 +1,4 @@
-package com.jeevan.driftdetector.model;
+package io.github.jeevansingh901.driftdetector.model;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

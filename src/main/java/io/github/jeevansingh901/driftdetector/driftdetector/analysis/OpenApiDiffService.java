@@ -1,6 +1,6 @@
-package com.jeevan.driftdetector.analysis;
+package io.github.jeevansingh901.driftdetector.analysis;
 
-import com.jeevan.driftdetector.model.DriftFinding;
+import io.github.jeevansingh901.driftdetector.model.DriftFinding;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.media.Schema;

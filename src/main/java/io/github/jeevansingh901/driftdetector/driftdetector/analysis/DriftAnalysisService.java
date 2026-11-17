@@ -1,9 +1,9 @@
-package com.jeevan.driftdetector.analysis;
+package io.github.jeevansingh901.driftdetector.analysis;
 
-import com.jeevan.driftdetector.ai.ImpactAnalysisService;
-import com.jeevan.driftdetector.model.AnalysisRequest;
-import com.jeevan.driftdetector.model.AnalysisResponse;
-import com.jeevan.driftdetector.model.DriftFinding;
+import io.github.jeevansingh901.driftdetector.ai.ImpactAnalysisService;
+import io.github.jeevansingh901.driftdetector.model.AnalysisRequest;
+import io.github.jeevansingh901.driftdetector.model.AnalysisResponse;
+import io.github.jeevansingh901.driftdetector.model.DriftFinding;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.jeevan.driftdetector.api;
+package io.github.jeevansingh901.driftdetector.api;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

@@ -1,6 +1,6 @@
-package com.jeevan.driftdetector.ai;
+package io.github.jeevansingh901.driftdetector.ai;
 
-import com.jeevan.driftdetector.model.DriftFinding;
+import io.github.jeevansingh901.driftdetector.model.DriftFinding;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
