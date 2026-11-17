@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: ai-api-drift-detector
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/drift_detector}
+    username: ${DATABASE_USER:drift}
+    password: ${DATABASE_PASSWORD:drift}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+server:
+  port: ${PORT:8080}

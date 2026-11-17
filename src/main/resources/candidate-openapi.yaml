@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: Sample Orders API
+  version: 1.1.0
+paths:
+  /orders/{id}:
+    get:
+      summary: Get an order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: tenantId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Order returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  total: { type: string }
