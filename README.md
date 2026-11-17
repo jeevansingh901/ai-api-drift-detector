@@ -36,7 +36,7 @@ set -a; source .env; set +a
 SPRING_PROFILES_ACTIVE=cloudflare mvn spring-boot:run
 ```
 
-This profile uses Gemma 4 for impact explanations and BGE for embeddings through Cloudflare's OpenAI-compatible API. It stores embeddings in the separate `vector_store_cloudflare` table (768 dimensions). The Workers Free plan currently includes 10,000 Neurons per day; requests stop after the free daily allowance on the Free plan.
+This profile uses Gemma 4 for impact explanations and BGE for embeddings through Cloudflare Workers AI. A profile-specific Spring AI embedding adapter handles Workers AI's embedding response format. Vectors are stored in the separate `vector_store_cloudflare` table (768 dimensions). The Workers Free plan currently includes 10,000 Neurons per day; requests stop after the free daily allowance on the Free plan.
 
 ### OpenAI
 
